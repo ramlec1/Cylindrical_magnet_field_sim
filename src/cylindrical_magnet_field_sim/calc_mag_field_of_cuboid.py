@@ -12,8 +12,8 @@ Conventions of the paper (NOT those of the cylinder script):
 Here M0 = Br / mu0, so the result in Tesla only depends on Br and length ratios.
 '''
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.colors import LogNorm
 from matplotlib.patches import Rectangle
 
@@ -112,8 +112,8 @@ def plot_field(xb, yb, zb, Br, z0=0.0, extent=50., n=300):
         ax.plot(x0, y0, "o", color="cyan", markersize=5, markeredgecolor="k")
         ax.annotate(f"|B| = {float(B0):.1f} mT\nx = {x0} mm, y = {label_y if label_y else y0} mm",
                     xy=(x0, y0), xytext=(5, 30), textcoords="offset points", fontsize=8,
-                    bbox=dict(boxstyle="round", fc="white"),
-                    arrowprops=dict(arrowstyle="-", color="white", lw=0.8), zorder=5)
+                    bbox={"boxstyle": "round", "fc": "white"},
+                    arrowprops={"arrowstyle": "-", "color": "white", "lw": 0.8}, zorder=5)
 
     eps = 1e-6 * yb   # the printed Eq. (6) is undefined ON the face y = yb: evaluate just above, as the paper does
     mark_point(0.0, yb + eps, label_y=f"{yb} (+1e-6 yb)")

@@ -13,8 +13,8 @@ It was verified by the spec sheet of a commonly available magnet with specificat
     Surface_field = 5920 Gaus = 0.592 Telsa
 Given the first three parameters we found 0.592 Tesla using equations 2 and 4 of the paper independantly.'''
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.colors import LogNorm
 from matplotlib.patches import Rectangle
 
@@ -149,8 +149,8 @@ def plot_field(a, b, Br, extent=50., n=200):
                     f"rho = {rho0} mm, z = {z0} mm",
                     xy=(rho0, z0), xytext=(5, 30), textcoords="offset points",
                     fontsize=8, color="k",
-                    bbox=dict(boxstyle="round", fc="white"),
-                    arrowprops=dict(arrowstyle="-", color="white", lw=0.8),
+                    bbox={"boxstyle": "round", "fc": "white"},
+                    arrowprops={"arrowstyle": "-", "color": "white", "lw": 0.8},
                     zorder=5)
     mark_point(ax, 0.0, b, a, b, Br)
     mark_point(ax, -a-30, 0.0, a, b, Br)
