@@ -126,7 +126,7 @@ def plot_field(a, b, Br, extent=50., n=200):
     fig, ax = plt.subplots(figsize=(7, 6))
     im = ax.pcolormesh(X, Z, Bmag, norm=LogNorm(vmin=1, vmax=Bmag[np.isfinite(Bmag)].max()),
                        cmap="magma", shading="auto")
-    fig.colorbar(im, ax=ax, label="|B| [T]", format="%.d")
+    fig.colorbar(im, ax=ax, label="|B| [mT]", format="%.d")
     ax.streamplot(x, z, Brho, Bz, color="white", linewidth=0.6, density=1.2, arrowsize=0.7)
     cs = ax.contour(X, Z, Bmag, levels=[5, 10, 20, 50, 100, 200, 500], colors="k", linewidths=0.5, alpha=0.6)
     ax.clabel(cs, fmt="%g mT", fontsize=7)
@@ -157,7 +157,7 @@ def plot_field(a, b, Br, extent=50., n=200):
     mark_point(ax, 0.0, b+30,a, b, Br)
 
     plt.tight_layout()
-    plt.savefig("magnetic_field_of_magnet.png")
+    # plt.savefig("magnetic_field_of_magnet.png")
     plt.show()
     
 
@@ -171,7 +171,7 @@ def field_along_z(z, b, a, Br):
     return B_z
 
 def main():
-    Br = 1.48    # [Tesla] magnetic remanence
+    Br = 1.32    # [Tesla] magnetic remanence
     a = 9.525 # [mm] radius
     b = 6.35  # [mm] half height (origin is at center of cylinder)
 
@@ -185,7 +185,7 @@ def main():
     print(f"Equation 2 (only z-axis): {B_z_simple} Tesla")
 
     # at 30 mm from surface in line with z-axis
-    _, B_z = field(rho=0, z=30+b, b=b, a=a, Br=Br)
+    B_rho, B_z = field(rho=0, z=30+b, b=b, a=a, Br=Br)
     B_z_simple = field_along_z(z=30+b, b=b, a=a, Br=Br)
     print(f"At 30 mm from the magnet surface along the z-axis the field is: full B_rho={B_rho} Tesla and B_z={B_z:.5f} Tesla, simple {B_z_simple:.5f} Tesla")
     # 30 mm from the round surface
