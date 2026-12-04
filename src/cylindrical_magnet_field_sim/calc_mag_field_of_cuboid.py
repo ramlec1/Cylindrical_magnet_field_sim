@@ -103,7 +103,7 @@ def plot_field(xb, yb, zb, Br, z0=0.0, extent=50., n=300):
     ax.add_patch(Rectangle((-xb, -yb), 2 * xb, 2 * yb, fill=False, edgecolor="cyan", linewidth=1.5))
     ax.set_xlabel("x [mm]")
     ax.set_ylabel("y [mm]  (magnetization direction)")
-    ax.set_title(f"|B| of cuboid magnet (Engel-Herbert & Hesjedal), z = {z0} mm")
+    ax.set_title(f"|B| of cuboid magnet, z = {z0} mm")
     ax.set_aspect("equal")
 
     def mark_point(x0, y0, label_y=None):
@@ -126,10 +126,10 @@ def plot_field(xb, yb, zb, Br, z0=0.0, extent=50., n=300):
 
 
 def main():
-    Br = 1.48     # [Tesla] magnetic remanence (N52)
-    xb = 9.525    # [mm] half side length along x
-    yb = 6.35     # [mm] half side length along y = magnetization direction (half height)
-    zb = 9.525    # [mm] half side length along z
+    Br = 1.2     # [Tesla] 
+    xb = 25.    # [mm] half side length along x
+    yb = 12.5     # [mm] half side length along y = magnetization direction (half height)
+    zb = 25.    # [mm] half side length along z
 
     # surface field: the printed equations are undefined exactly at y = yb, so step just outside
     eps = 1e-6 * yb
@@ -145,7 +145,7 @@ def main():
     print(f"30 mm from side face: Bx={float(Bx):.2e}, By={float(By):.5f}, Bz={float(Bz):.2e} T")
 
     test_table_I()
-    plot_field(xb, yb, zb, Br, extent=50.)
+    plot_field(xb, yb, zb, Br, extent=70.)
 
 
 if __name__ == "__main__":
